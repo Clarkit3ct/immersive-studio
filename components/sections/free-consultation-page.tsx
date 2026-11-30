@@ -2,6 +2,7 @@ import Script from "next/script";
 import { ScrollToTop } from "@/components/scroll-to-top";
 import {
   allSessionsHref,
+  consultationDirectHref,
   consultationEmbed,
   freeConsultation as copy,
 } from "@/lib/content/free-consultation";
@@ -58,6 +59,18 @@ export function FreeConsultationPage() {
 
         <div id="book" className="flex scroll-mt-28 flex-col gap-4 lg:col-span-7">
           <h2 className="m-0 text-[1.25rem] font-medium">{copy.bookTitle}</h2>
+          <p className="m-0 text-[0.9375rem] text-onyx/70">
+            Calendar not showing? A VPN can block it.{" "}
+            <a
+              href={consultationDirectHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-onyx underline underline-offset-4"
+            >
+              Open the calendar in a new tab
+            </a>
+            .
+          </p>
           <div className="overflow-hidden rounded border border-beige bg-[#0a0a0a]">
             <iframe
               src={consultationEmbed}
