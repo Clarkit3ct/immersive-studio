@@ -3,6 +3,8 @@
 export const consultationEmbed =
   "https://app.acuityscheduling.com/schedule.php?owner=40283262&appointmentType=99617075&ref=embedded_csp";
 export const allSessionsHref = "https://immersivestudiocda-book.as.me/";
+// The same calendar on Acuity's own page, for phones that block the embedded one (a VPN or iCloud Private Relay leaves the frame empty).
+export const consultationDirectHref = "https://immersivestudiocda-book.as.me/?appointmentType=99617075";
 
 export const freeConsultation = {
   eyebrow: "Free Project Consultation",
