@@ -20,6 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/floor-plan-walkthrough",
     "/plan-projection-coeur-dalene",
     "/spokane",
+    "/events/winter-wonderland",
   ];
   return paths.map((path) => ({
     url: `${BASE}${path}`,

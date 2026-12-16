@@ -8,6 +8,7 @@ import { sendGAEvent } from "@next/third-parties/google";
 //   consultation_click: any link to the free consultation page
 //   call_click:         any tel: link
 //   email_click:        any mailto: link
+//   ticket_click:       any link to the ticket site (TicketGoat)
 // The contact form sends generate_lead itself (components/contact-form.tsx).
 export function AnalyticsEvents() {
   useEffect(() => {
@@ -22,6 +23,7 @@ export function AnalyticsEvents() {
       if (href.startsWith("/free-consultation")) sendGAEvent("event", "consultation_click", params);
       else if (href.startsWith("tel:")) sendGAEvent("event", "call_click", params);
       else if (href.startsWith("mailto:")) sendGAEvent("event", "email_click", params);
+      else if (href.includes("ticketgoat.com")) sendGAEvent("event", "ticket_click", params);
     }
     document.addEventListener("click", onClick, { capture: true });
     return () => document.removeEventListener("click", onClick, { capture: true });
