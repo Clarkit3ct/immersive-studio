@@ -54,9 +54,12 @@ function SnowballIcon() {
         />
       ))}
       <path d="M0 47 Q14 41 28 45 T56 43 V56 H0 Z" fill="#f7f7f3" />
-      <g className="ticket-snowball">
-        <circle cx="0" cy="0" r="6.5" fill="#f7f7f3" />
-        <circle cx="-2" cy="-2" r="2" fill="#ffffff" />
+      {/* Across at a steady speed, up and down on its own curve: together a true throw arc. */}
+      <g className="ticket-snowball-x">
+        <g className="ticket-snowball-y">
+          <circle cx="0" cy="0" r="6.5" fill="#f7f7f3" />
+          <circle cx="-2" cy="-2" r="2" fill="#ffffff" />
+        </g>
       </g>
       <g className="ticket-burst" fill="#f7f7f3">
         <circle cx="38" cy="19" r="1.6" />

@@ -194,19 +194,24 @@ body {
   from { transform: translateY(0); }
   to { transform: translateY(62px); }
 }
-@keyframes ticket-snowball {
-  0% { transform: translate(-8px, 40px) scale(0.7); opacity: 1; }
-  30% { transform: translate(22px, 12px) scale(1); opacity: 1; }
-  48% { transform: translate(41px, 26px) scale(1); opacity: 1; }
-  52%, 100% { transform: translate(41px, 26px) scale(1.5); opacity: 0; }
+@keyframes ticket-snowball-x {
+  0% { transform: translateX(-9px); opacity: 1; animation-timing-function: linear; }
+  50% { transform: translateX(42px); opacity: 1; }
+  54%, 100% { transform: translateX(42px); opacity: 0; }
+}
+@keyframes ticket-snowball-y {
+  0% { transform: translateY(40px); animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1); }
+  27% { transform: translateY(9px); animation-timing-function: cubic-bezier(0.32, 0, 0.67, 0); }
+  50%, 100% { transform: translateY(27px); }
 }
 @keyframes ticket-burst {
-  0%, 47% { transform: scale(0.3); opacity: 0; }
-  52% { transform: scale(0.8); opacity: 1; }
+  0%, 49% { transform: scale(0.3); opacity: 0; }
+  54% { transform: scale(0.8); opacity: 1; }
   75%, 100% { transform: scale(1.7); opacity: 0; }
 }
 .ticket-flake { animation: ticket-flake 3.4s linear infinite; }
-.ticket-snowball { animation: ticket-snowball 3.2s ease-in-out infinite; }
+.ticket-snowball-x { animation: ticket-snowball-x 3.2s linear infinite; }
+.ticket-snowball-y { animation: ticket-snowball-y 3.2s linear infinite; }
 .ticket-burst {
   transform-box: fill-box;
   transform-origin: center;
@@ -214,6 +219,7 @@ body {
 }
 @media (prefers-reduced-motion: reduce) {
   .ticket-flake { animation: none; transform: translateY(24px); }
-  .ticket-snowball { animation: none; transform: translate(22px, 14px); }
+  .ticket-snowball-x { animation: none; transform: translateX(22px); }
+  .ticket-snowball-y { animation: none; transform: translateY(14px); }
   .ticket-burst { animation: none; opacity: 0; }
 }
