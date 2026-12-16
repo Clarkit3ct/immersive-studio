@@ -188,3 +188,32 @@ body {
     padding: 0.75rem 1.25rem;
   }
 }
+
+/* Ticket bar: the little snowball picture (components/ticket-bar.tsx) */
+@keyframes ticket-flake {
+  from { transform: translateY(0); }
+  to { transform: translateY(62px); }
+}
+@keyframes ticket-snowball {
+  0% { transform: translate(-8px, 40px) scale(0.7); opacity: 1; }
+  30% { transform: translate(22px, 12px) scale(1); opacity: 1; }
+  48% { transform: translate(41px, 26px) scale(1); opacity: 1; }
+  52%, 100% { transform: translate(41px, 26px) scale(1.5); opacity: 0; }
+}
+@keyframes ticket-burst {
+  0%, 47% { transform: scale(0.3); opacity: 0; }
+  52% { transform: scale(0.8); opacity: 1; }
+  75%, 100% { transform: scale(1.7); opacity: 0; }
+}
+.ticket-flake { animation: ticket-flake 3.4s linear infinite; }
+.ticket-snowball { animation: ticket-snowball 3.2s ease-in-out infinite; }
+.ticket-burst {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ticket-burst 3.2s ease-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ticket-flake { animation: none; transform: translateY(24px); }
+  .ticket-snowball { animation: none; transform: translate(22px, 14px); }
+  .ticket-burst { animation: none; opacity: 0; }
+}

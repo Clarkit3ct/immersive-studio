@@ -265,8 +265,6 @@ export const ticketBar = {
   href: ticketsHref,
   /** Our own page about the event; the name in the bar links here. */
   pageHref: "/events/winter-wonderland",
-  /** Small round picture in the bar. */
-  icon: "/events/winter-wonderland/icon.jpg",
   /** Last ticketed day ends 5 pm Pacific on Dec 30. */
   showUntil: "2026-12-30T17:00:00-08:00",
 } as const;

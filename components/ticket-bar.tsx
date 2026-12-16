@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ticketBar } from "@/lib/content/site";
@@ -27,6 +26,46 @@ function CloseButton({ onClose, className }: { onClose: () => void; className: s
         <path d="M1 1l10 10M11 1L1 11" stroke="currentColor" strokeWidth="1.25" fill="none" />
       </svg>
     </button>
+  );
+}
+
+// A small looping picture for the bar: a snowball arcs across a night sky,
+// bursts, and snow keeps falling. Still for anyone who asks for less motion.
+function SnowballIcon() {
+  const flakes = [
+    [9, 1.4, 0], [19, 1, 1.3], [30, 1.6, 0.6], [41, 1.1, 2.1], [49, 1.4, 1.0], [25, 0.9, 2.7],
+  ];
+  return (
+    <svg
+      viewBox="0 0 56 56"
+      aria-hidden="true"
+      className="h-11 w-11 shrink-0 rounded-full bg-onyx ring-1 ring-onyx/15 md:h-14 md:w-14"
+    >
+      {flakes.map(([x, r, delay]) => (
+        <circle
+          key={x}
+          cx={x}
+          cy={-3}
+          r={r}
+          fill="#f7f7f3"
+          opacity="0.75"
+          className="ticket-flake"
+          style={{ animationDelay: `${delay}s` }}
+        />
+      ))}
+      <path d="M0 47 Q14 41 28 45 T56 43 V56 H0 Z" fill="#f7f7f3" />
+      <g className="ticket-snowball">
+        <circle cx="0" cy="0" r="6.5" fill="#f7f7f3" />
+        <circle cx="-2" cy="-2" r="2" fill="#ffffff" />
+      </g>
+      <g className="ticket-burst" fill="#f7f7f3">
+        <circle cx="38" cy="19" r="1.6" />
+        <circle cx="45" cy="22" r="1.3" />
+        <circle cx="47" cy="29" r="1.6" />
+        <circle cx="36" cy="27" r="1.2" />
+        <circle cx="42" cy="33" r="1.4" />
+      </g>
+    </svg>
   );
 }
 
@@ -89,13 +128,7 @@ export function TicketBar() {
       >
         <div className="mx-auto flex w-full max-w-[110rem] items-center gap-3 py-2.5 pl-4 pr-2 md:gap-5 md:py-3 md:pl-12 md:pr-8">
           <Link href={ticketBar.pageHref} className="group flex min-w-0 flex-1 items-center gap-3 md:gap-4">
-            <Image
-              src={ticketBar.icon}
-              alt=""
-              width={56}
-              height={56}
-              className="h-11 w-11 shrink-0 rounded-full object-cover ring-1 ring-onyx/15 md:h-14 md:w-14"
-            />
+            <SnowballIcon />
             <span className="flex min-w-0 flex-col md:flex-row md:items-baseline md:gap-3">
               <span className="truncate text-[1.0625rem] font-bold leading-6 group-hover:underline group-hover:underline-offset-4 md:text-[1.25rem]">
                 {ticketBar.name}
