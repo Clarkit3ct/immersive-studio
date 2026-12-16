@@ -259,10 +259,14 @@ export const ticketBar = {
   id: "winter-wonderland-2026",
   eyebrow: "This month",
   name: "Winter Wonderland",
-  when: "Dec 19 to 30, 1 to 5 pm",
+  when: "Dec 19 to 30 · 1 to 5 pm",
   line: "Snowy worlds and giant games for kids, downtown.",
   action: "Get tickets",
   href: ticketsHref,
+  /** Our own page about the event; the name in the bar links here. */
+  pageHref: "/events/winter-wonderland",
+  /** Small round picture in the bar. */
+  icon: "/events/winter-wonderland/icon.jpg",
   /** Last ticketed day ends 5 pm Pacific on Dec 30. */
   showUntil: "2026-12-30T17:00:00-08:00",
 } as const;

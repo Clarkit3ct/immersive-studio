@@ -1,5 +1,7 @@
 "use client";
 
+import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ticketBar } from "@/lib/content/site";
 
@@ -85,15 +87,29 @@ export function TicketBar() {
         aria-label="Event tickets"
         className="fixed inset-x-0 top-0 z-[60] bg-beige text-onyx"
       >
-        <div className="mx-auto flex w-full max-w-[110rem] items-center gap-3 py-1.5 pl-4 pr-2 md:pl-12 md:pr-8">
-          <a {...link} className="group flex min-w-0 flex-1 items-center gap-x-4 gap-y-0.5 max-sm:flex-wrap">
-            <span className="text-[0.9375rem] leading-6">
-              <span className="font-medium">{ticketBar.name}</span>
-              <span className="text-onyx/70"> · {ticketBar.when}</span>
+        <div className="mx-auto flex w-full max-w-[110rem] items-center gap-3 py-2.5 pl-4 pr-2 md:gap-5 md:py-3 md:pl-12 md:pr-8">
+          <Link href={ticketBar.pageHref} className="group flex min-w-0 flex-1 items-center gap-3 md:gap-4">
+            <Image
+              src={ticketBar.icon}
+              alt=""
+              width={56}
+              height={56}
+              className="h-11 w-11 shrink-0 rounded-full object-cover ring-1 ring-onyx/15 md:h-14 md:w-14"
+            />
+            <span className="flex min-w-0 flex-col md:flex-row md:items-baseline md:gap-3">
+              <span className="truncate text-[1.0625rem] font-bold leading-6 group-hover:underline group-hover:underline-offset-4 md:text-[1.25rem]">
+                {ticketBar.name}
+              </span>
+              <span className="truncate text-[0.875rem] leading-5 text-onyx/75 md:text-[1rem]">
+                {ticketBar.when}
+              </span>
             </span>
-            <span className="whitespace-nowrap text-[0.875rem] font-medium underline underline-offset-4 group-hover:no-underline sm:rounded-[2px] sm:bg-onyx sm:px-4 sm:py-1.5 sm:text-off-white sm:no-underline sm:group-hover:bg-black">
-              {ticketBar.action} →
-            </span>
+          </Link>
+          <a
+            {...link}
+            className="shrink-0 whitespace-nowrap rounded-[2px] bg-onyx px-4 py-2.5 text-[0.9375rem] font-medium text-off-white transition-colors hover:bg-black md:px-6 md:py-3 md:text-[1rem]"
+          >
+            {ticketBar.action} →
           </a>
           <CloseButton onClose={close} className="hover:bg-onyx/10" />
         </div>
