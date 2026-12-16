@@ -244,6 +244,28 @@ export function getAudience(slug: string) {
 export const bundleHref = "https://immersivestudiocda-book.as.me/catalog/fb0d2c96/?productId=2281309&clearCart=true";
 
 export const eventsHref = "https://events.immersivestudiocda.com";
+
+/** Public ticketed events are sold on TicketGoat (Jeremy's account). */
+export const ticketsHref = "https://immersivestudios.ticketgoat.com/";
+
+/**
+ * The "get tickets" bar across the site (components/ticket-bar.tsx).
+ * For the next event: change the words, the last day, and the id (a new id
+ * shows the bar again to people who closed the last one). It stops showing
+ * by itself after showUntil. enabled: false turns it off now.
+ */
+export const ticketBar = {
+  enabled: true,
+  id: "winter-wonderland-2026",
+  eyebrow: "This month",
+  name: "Winter Wonderland",
+  when: "Dec 19 to 30, 1 to 5 pm",
+  line: "Snowy worlds and giant games for kids, downtown.",
+  action: "Get tickets",
+  href: ticketsHref,
+  /** Last ticketed day ends 5 pm Pacific on Dec 30. */
+  showUntil: "2026-12-30T17:00:00-08:00",
+} as const;
 /** Every "Schedule free consultation" button goes to our own page, with the booking inside. */
 export const consultationHref = "/free-consultation";
 

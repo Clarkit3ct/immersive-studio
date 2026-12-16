@@ -295,7 +295,7 @@ export function SiteHeader() {
   const navOnLight = overLight && !menuOpen;
 
   return (
-    <header ref={headerRef} className="fixed inset-x-0 top-0 z-50">
+    <header ref={headerRef} className="fixed inset-x-0 top-[var(--ticket-bar-h,0px)] z-50">
       <div
         className={`transition-colors duration-500 ${
           isHome ? "animate-hero-header motion-reduce:animate-none" : ""
