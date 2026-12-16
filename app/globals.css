@@ -195,31 +195,34 @@ body {
   to { transform: translateY(62px); }
 }
 @keyframes ticket-snowball-x {
-  0% { transform: translateX(-9px); opacity: 1; animation-timing-function: linear; }
-  50% { transform: translateX(42px); opacity: 1; }
-  54%, 100% { transform: translateX(42px); opacity: 0; }
+  0% { transform: translateX(-9px); }
+  50%, 100% { transform: translateX(42px); }
 }
 @keyframes ticket-snowball-y {
   0% { transform: translateY(40px); animation-timing-function: cubic-bezier(0.33, 1, 0.68, 1); }
   27% { transform: translateY(9px); animation-timing-function: cubic-bezier(0.32, 0, 0.67, 0); }
   50%, 100% { transform: translateY(27px); }
 }
+@keyframes ticket-snowball-splat {
+  0%, 49.5% { transform: scale(1); opacity: 1; animation-timing-function: cubic-bezier(0.2, 0.9, 0.3, 1); }
+  56% { transform: scale(1.9, 1.55); opacity: 0.85; }
+  66%, 100% { transform: scale(2.3, 1.8); opacity: 0; }
+}
 @keyframes ticket-burst {
-  0%, 49% { transform: scale(0.3); opacity: 0; }
-  54% { transform: scale(0.8); opacity: 1; }
-  75%, 100% { transform: scale(1.7); opacity: 0; }
+  0%, 49.5% { transform: translate(0, 0) scale(0.4); opacity: 0; }
+  51% { transform: translate(0, 0) scale(1); opacity: 1; animation-timing-function: cubic-bezier(0.15, 0.8, 0.3, 1); }
+  72% { transform: translate(var(--tx), var(--ty)) scale(1); opacity: 1; }
+  84%, 100% { transform: translate(var(--tx), calc(var(--ty) + 4px)) scale(0.6); opacity: 0; }
 }
 .ticket-flake { animation: ticket-flake 3.4s linear infinite; }
 .ticket-snowball-x { animation: ticket-snowball-x 3.2s linear infinite; }
 .ticket-snowball-y { animation: ticket-snowball-y 3.2s linear infinite; }
-.ticket-burst {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: ticket-burst 3.2s ease-out infinite;
-}
+.ticket-snowball-splat { animation: ticket-snowball-splat 3.2s linear infinite; }
+.ticket-burst circle { opacity: 0; animation: ticket-burst 3.2s linear infinite; }
 @media (prefers-reduced-motion: reduce) {
   .ticket-flake { animation: none; transform: translateY(24px); }
   .ticket-snowball-x { animation: none; transform: translateX(22px); }
   .ticket-snowball-y { animation: none; transform: translateY(14px); }
-  .ticket-burst { animation: none; opacity: 0; }
+  .ticket-snowball-splat { animation: none; }
+  .ticket-burst circle { animation: none; opacity: 0; }
 }
