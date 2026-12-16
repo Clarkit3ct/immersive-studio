@@ -57,16 +57,21 @@ function SnowballIcon() {
       {/* Across at a steady speed, up and down on its own curve: together a true throw arc. */}
       <g className="ticket-snowball-x">
         <g className="ticket-snowball-y">
-          <circle cx="0" cy="0" r="6.5" fill="#f7f7f3" />
-          <circle cx="-2" cy="-2" r="2" fill="#ffffff" />
+          {/* On landing the ball flattens outward and fades: the splat. */}
+          <g className="ticket-snowball-splat">
+            <circle cx="0" cy="0" r="6.5" fill="#f7f7f3" />
+            <circle cx="-2" cy="-2" r="2" fill="#ffffff" />
+          </g>
         </g>
       </g>
       <g className="ticket-burst" fill="#f7f7f3">
-        <circle cx="38" cy="19" r="1.6" />
-        <circle cx="45" cy="22" r="1.3" />
-        <circle cx="47" cy="29" r="1.6" />
-        <circle cx="36" cy="27" r="1.2" />
-        <circle cx="42" cy="33" r="1.4" />
+        <circle cx="42" cy="27" r="1.8" style={{ "--tx": "-11px", "--ty": "-9px" } as React.CSSProperties} />
+        <circle cx="42" cy="27" r="1.4" style={{ "--tx": "-3px", "--ty": "-14px" } as React.CSSProperties} />
+        <circle cx="42" cy="27" r="1.7" style={{ "--tx": "8px", "--ty": "-11px" } as React.CSSProperties} />
+        <circle cx="42" cy="27" r="1.3" style={{ "--tx": "11px", "--ty": "-2px" } as React.CSSProperties} />
+        <circle cx="42" cy="27" r="1.6" style={{ "--tx": "-13px", "--ty": "1px" } as React.CSSProperties} />
+        <circle cx="42" cy="27" r="1.3" style={{ "--tx": "-7px", "--ty": "9px" } as React.CSSProperties} />
+        <circle cx="42" cy="27" r="1.5" style={{ "--tx": "6px", "--ty": "8px" } as React.CSSProperties} />
       </g>
     </svg>
   );
